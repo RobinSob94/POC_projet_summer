@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./Back
+    container_name: fastapi-back
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./Back:/app
+
+  frontend:
+    build: ./Front
+    container_name: angular-front
+    ports:
+      - "4200:4200"
+    volumes:
+      - ./Front:/app
+      - /app/node_modules
+    depends_on:
+      - backend
